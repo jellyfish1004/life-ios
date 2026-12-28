@@ -1,0 +1,23 @@
+{
+  "name": "life-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LIFE — 삶 · 종이 콜라주 단편 애니메이션 (Capacitor iOS 래퍼)",
+  "author": "안나",
+  "license": "UNLICENSED",
+  "scripts": {
+    "patch:ios": "node scripts/patch-ios.mjs",
+    "ios:sync": "cap sync ios",
+    "prepare:ios": "npm run patch:ios && npm run ios:sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

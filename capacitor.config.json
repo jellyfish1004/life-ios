@@ -1,0 +1,13 @@
+{
+  "appId": "com.anna.life",
+  "appName": "LIFE — 삶",
+  "webDir": "www",
+  "backgroundColor": "#0d151f",
+  "ios": {
+    "backgroundColor": "#0d151f",
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "zoomEnabled": false,
+    "allowsLinkPreview": false
+  }
+}
