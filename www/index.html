@@ -288,6 +288,19 @@ html[lang="en"] .epilogue-quote-box { font-size: 12.4px; }
 .letter-input:focus { border-color: var(--gold-bright); }
 .saved-note { font-size: 12px; color: var(--gold-bright); min-height: 15px; }
 
+/* Native (iOS share sheet) save toast */
+.life-toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 26px); z-index: 70;
+  transform: translate(-50%, 10px); max-width: calc(100% - 44px); width: max-content;
+  padding: 10px 16px; border-radius: 999px; text-align: center;
+  background: rgba(16, 25, 36, 0.94); color: var(--ink-light);
+  border: 1px solid rgba(240, 202, 125, 0.45);
+  font-family: "Hahmlet", serif; font-size: 12.5px; line-height: 1.4;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.life-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 .drawer-backdrop { position: absolute; inset: 0; z-index: 40; background: rgba(8,12,18,0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: none; align-items: flex-end; }
 .drawer-backdrop.open { display: flex; }
 .drawer { width: 100%; max-height: 82vh; overflow-y: auto; background: #17222f; border-top: 1px solid rgba(240,202,125,0.30); border-radius: 22px 22px 0 0; padding: 18px 18px calc(env(safe-area-inset-bottom) + 20px); display: flex; flex-direction: column; gap: 6px; }
@@ -571,6 +584,9 @@ html[lang="en"] .epilogue-quote-box { font-size: 12.4px; }
 
 <canvas id="exportCanvas" width="1080" height="1920" class="hidden"></canvas>
 
+<!-- Native (iOS) save result toast -->
+<div id="lifeToast" class="life-toast" role="status" aria-live="polite"></div>
+
 <script>
 (function () {
   // ── KO / EN bilingual dictionary ──────────────────────────────────────
@@ -689,6 +705,8 @@ html[lang="en"] .epilogue-quote-box { font-size: 12.4px; }
             "modal.tip": "아래 버튼을 눌러 <b>‘이미지 저장’</b>을 고르거나,<br>위 이미지를 <b>꾹 눌러 사진앨범에 저장</b>할 수 있어요!",
             "modal.edit": "내용 수정하기",
             "modal.savePhoto": "사진앨범에 저장",
+            "toast.saveDone": "사진 앨범에 저장했어요.",
+            "toast.shareFail": "사진으로 저장하지 못했어요. 잠시 후 다시 시도해 주세요.",
             "drawer.title": "목차 · LIFE (삶)",
             "drawer.close": "닫기",
             "drawer.cover": "표지",
@@ -837,6 +855,8 @@ html[lang="en"] .epilogue-quote-box { font-size: 12.4px; }
             "modal.tip": "Tap the button below and choose <b>Save Image</b>,<br>or <b>press and hold the image above to save it to Photos</b>.",
             "modal.edit": "Edit Letter",
             "modal.savePhoto": "Save to Photos",
+            "toast.saveDone": "Saved to your photo album.",
+            "toast.shareFail": "Couldn’t save the card. Please try again in a moment.",
             "drawer.title": "Contents · LIFE",
             "drawer.close": "Close",
             "drawer.cover": "Cover",
@@ -1265,6 +1285,48 @@ html[lang="en"] .epilogue-quote-box { font-size: 12.4px; }
     setTimeout(() => letterInput.focus(), 120);
   });
   saveModal.addEventListener('click', (e) => { if (e.target === saveModal) saveModal.classList.remove('open'); });
+
+  // Native (iOS app) save: write the letter-card PNG to the app cache and open the
+  // iOS share sheet ("Save Image" / "Save to Files"). On the web (Safari / desktop)
+  // the plain <a download> link keeps working unchanged.
+  const lifeToast = document.getElementById('lifeToast');
+  function showToast(key) {
+    if (!lifeToast) return;
+    lifeToast.textContent = t(key);
+    lifeToast.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => lifeToast.classList.remove('show'), 3200);
+  }
+
+  let cardSharing = false;
+  downloadLink.addEventListener('click', (e) => {
+    const Cap = window.Capacitor;
+    const isNative = !!(Cap && typeof Cap.isNativePlatform === 'function' && Cap.isNativePlatform());
+    if (!isNative) return; // Safari / desktop: keep <a download>
+    e.preventDefault();
+    if (cardSharing) return;
+
+    const m = /^data:image\/png;base64,(.+)$/.exec(downloadLink.href || '');
+    const Plugins = (Cap && Cap.Plugins) || {};
+    const Filesystem = Plugins.Filesystem;
+    const Share = Plugins.Share;
+    if (!m || !Filesystem || !Share) { showToast('toast.shareFail'); return; }
+
+    cardSharing = true;
+    Filesystem.writeFile({ path: 'LIFE-my-letter.png', data: m[1], directory: 'CACHE' })
+      .then((written) => Share.share({ title: 'LIFE', files: [written.uri] }))
+      .then((result) => {
+        // Share resolves with the chosen activity; Save Image → photo album
+        if (result && result.activityType === 'com.apple.UIKit.activity.SaveToCameraRoll') {
+          showToast('toast.saveDone');
+        }
+      })
+      .catch((err) => {
+        const msg = (err && (err.message || String(err))) || '';
+        if (!/cancel/i.test(msg)) showToast('toast.shareFail'); // closing the sheet is not an error
+      })
+      .finally(() => { cardSharing = false; });
+  });
 
   function wrapKoreanText(ctx, text, maxWidth) {
     const paragraphs = text.split('\n');

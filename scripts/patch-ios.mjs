@@ -9,7 +9,9 @@
  *      - ITSAppUsesNonExemptEncryption = false (앱은 외부 네트워크 통신 없음 · 표준 HTTPS 암호화만 사용)
  *      - UIUserInterfaceStyle = Dark (밤하늘 남색 화면 고정 → 상태 표시줄 밝은 글자)
  *      - UISupportedInterfaceOrientations = 세로(Portrait)만
- *      - 사진·카메라 권한 문구는 쓰지 않으므로 제거 (사진 보관함 API 미사용)
+ *      - NSPhotoLibraryAddUsageDescription = 편지 카드를 사진 앨범에 저장할 때 사용합니다.
+ *        (iOS 공유 시트의 '이미지 저장' · 이미지를 꾹 눌러 저장할 때 필요)
+ *      - 사진 읽기(NSPhotoLibraryUsageDescription)·카메라(NSCameraUsageDescription) 권한 문구는 쓰지 않으므로 제거
  *   2) AppIcon.appiconset/AppIcon-512@2x.png ← assets/appicon-1024.png (1024×1024, 알파 없음)
  *   3) Splash.imageset/splash-2732x2732*.png ← assets/splash-2732x2732.png
  *   4) App.xcodeproj/project.pbxproj
@@ -91,6 +93,7 @@ if (!next.includes('<key>CFBundleLocalizations</key>')) {
 }
 next = removeKey(next, 'NSPhotoLibraryUsageDescription');
 next = removeKey(next, 'NSCameraUsageDescription');
+next = setString(next, 'NSPhotoLibraryAddUsageDescription', '편지 카드를 사진 앨범에 저장할 때 사용합니다.');
 next = setBool(next, 'ITSAppUsesNonExemptEncryption', false);
 next = setString(next, 'UIUserInterfaceStyle', 'Dark');
 const ORNT = /(<key>UISupportedInterfaceOrientations<\/key>\s*<array>)([\s\S]*?)(<\/array>)/;
