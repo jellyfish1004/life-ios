@@ -308,6 +308,16 @@ html[lang="en"] .epilogue-quote-box { font-size: 12.4px; }
 .drawer-item { width: 100%; min-height: 44px; padding: 0 13px; border-radius: 11px; border: 1px solid rgba(246,239,226,0.14); background: rgba(255,255,255,0.04); color: var(--ink-light); font-family: "Hahmlet", serif; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
 .drawer-item.current { border-color: var(--gold-bright); background: rgba(217,169,89,0.16); color: var(--gold-bright); }
 .drawer-item span.sub { font-family: "Pretendard", sans-serif; font-size: 11.5px; color: var(--ink-soft); }
+.contact-line {
+  align-self: center; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 42px; max-width: 100%; padding: 6px 12px; border-radius: 12px;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; line-height: 1.4;
+  color: rgba(230, 218, 196, 0.74); text-align: center; text-decoration: none;
+  -webkit-user-select: text; user-select: text; transition: color 0.2s ease;
+}
+.contact-line:active { color: var(--gold-bright); }
+.contact-line.drawer-contact { width: 100%; margin: 0 0 4px; padding: 6px 12px 10px; border-bottom: 1px solid rgba(246, 239, 226, 0.12); border-radius: 0; }
 .hidden { display: none !important; }
 </style>
 </head>
@@ -537,6 +547,7 @@ html[lang="en"] .epilogue-quote-box { font-size: 12.4px; }
             <button type="button" class="btn-primary" id="btnSaveCard" data-i18n="epi.save">편지 카드 저장하기</button>
             <button type="button" class="btn-ghost" id="btnReplay" data-i18n="epi.replay">처음부터 다시 보기</button>
           </div>
+          <a class="contact-line" id="epilogueContact" href="mailto:jellyfish202526@gmail.com" data-i18n="contact.line">문의 · jellyfish202526@gmail.com</a>
         </div>
       </div>
     </section>
@@ -564,6 +575,7 @@ html[lang="en"] .epilogue-quote-box { font-size: 12.4px; }
           <span data-i18n="drawer.title">목차 · LIFE (삶)</span>
           <button type="button" class="btn-ghost" id="btnCloseDrawer" style="min-height:36px; padding:0 12px; font-size:12px;" data-i18n="drawer.close">닫기</button>
         </div>
+        <a class="contact-line drawer-contact" id="drawerContact" href="mailto:jellyfish202526@gmail.com" data-i18n="contact.line">문의 · jellyfish202526@gmail.com</a>
         <button type="button" class="drawer-item" data-jump="0"><span data-i18n="drawer.cover">표지</span> <span class="sub" data-i18n="drawer.coverSub">LIFE</span></button>
         <button type="button" class="drawer-item" data-jump="1"><span data-i18n="drawer.p1">PART 1</span> <span class="sub" data-i18n="drawer.p1Sub">문을 찾아 헤매는 사람</span></button>
         <button type="button" class="drawer-item" data-jump="2"><span data-i18n="drawer.p2">PART 2</span> <span class="sub" data-i18n="drawer.p2Sub">벽을 무너뜨리는 사람</span></button>
@@ -735,6 +747,7 @@ html[lang="en"] .epilogue-quote-box { font-size: 12.4px; }
             "drawer.p4Sub": "함께 들어가는 집",
             "drawer.epi": "에필로그",
             "drawer.epiSub": "편지 쓰기",
+            "contact.line": "문의 · jellyfish202526@gmail.com",
             "card.title": "LIFE — 삶",
             "card.subtitle": "삶은 누군가 열어주는 문이 아니라, 내가 만들어 가는 공간이다.",
             "card.defaultLetter": "그 벽을 무너뜨리는 첫 번째 손길은 언제나 나의 것입니다.\n두려움을 딛고 스스로 길을 내는 그 위에,\n다시 걸어갈 수 있는 신발 한 켤레도 찾아오기를.\n오늘도 한 걸음 내딛는 나를 응원해.",
@@ -885,6 +898,7 @@ html[lang="en"] .epilogue-quote-box { font-size: 12.4px; }
             "drawer.p4Sub": "The Home They Enter Together",
             "drawer.epi": "Epilogue",
             "drawer.epiSub": "Write a Letter",
+            "contact.line": "Contact · jellyfish202526@gmail.com",
             "card.title": "LIFE",
             "card.subtitle": "Life is not a door someone opens for you; it is a home you build yourself.",
             "card.defaultLetter": "The first hand that breaks the wall is always mine.\nAlong the path I carve through fear,\nmay a pair of shoes one day find me—\nand today, I cheer myself on for one more step.",
